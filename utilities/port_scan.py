@@ -1,3 +1,6 @@
+import socket
 
-def run():
-    print("uh port")
+type Arguments = tuple[int, str]
+
+def run(args: Arguments):
+    print(args[0])
