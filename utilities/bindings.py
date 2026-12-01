@@ -1,3 +1,3 @@
 util = {
-    "port": "port_scan"
+    "oport": "port_scan"
 }
