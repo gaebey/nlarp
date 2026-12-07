@@ -1,4 +1,4 @@
-# Nlarp: cybersec all-in-one
+# Nlarp: redteaming utility
 
 ### Requirements:
 - Linux (any dist)
