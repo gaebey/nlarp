@@ -18,7 +18,7 @@ async def init(address):
 async def run(args):
     print('starting...')
 
-    server_address = ("", 8080)
+    server_address = ("0.0.0.0", 8080)
     asyncio.create_task(init(server_address))
 
     print("server started on: " + server_address[0] + ". Listening on port: " + str(server_address[1]))

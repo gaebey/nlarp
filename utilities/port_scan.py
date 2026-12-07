@@ -1,6 +1,8 @@
+import asyncio
 import socket
-import os
-from time import sleep as wait
+
+
+declares = ["run"]
 
 type Arguments = tuple[int, str]
 
@@ -22,7 +24,9 @@ port_requests = {
 
 
 
-def run(args: Arguments):
+async def run(args: Arguments, requires):
+    if not requires: return print("requires was not fufilled.")
+
     server = args[0]
     maxTimeout = 0
     try:
@@ -53,12 +57,16 @@ def run(args: Arguments):
 
                 responses.append(response.decode(errors="replace"))
 
-            except socket.timeout:
+            except TimeoutError:
                 break
 
 
         print("try: " + str(known_ports[index]["port"]) + " success.")
+        # asyncio.create_task(subprocess.run(["clear"], shell=True))
+        await requires["run"]('clear')
+
         for response in responses:
+            if response == "": continue
             print(response)
 
         index+=1
