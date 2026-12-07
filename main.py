@@ -2,7 +2,7 @@
 
 import sys
 
-import utilities.main as util
+import action
 
 
 def main() -> None:
@@ -19,6 +19,6 @@ def main() -> None:
 
         # print(new_args)
 
-        util.call(sys.argv[1], new_args) # first arg is the path for some reason
+        action.call(sys.argv[1], new_args) # first arg is the path for some reason
 
 main()

@@ -1,10 +1,12 @@
+import asyncio
 import importlib
 
-from . import bindings
+import bindings
 
 
 def getpath(name: str) -> str:
     if name in bindings.util: return "utilities." + bindings.util[name]
+    elif name in bindings.server: return "server." + bindings.server[name]
     else: return ""
 
 def call(input: str, args):
@@ -14,5 +16,4 @@ def call(input: str, args):
     else:
         link = getpath(input)
         if link == "": return print("invalid command: " + input + ".")
-
-        importlib.import_module(link).run(args)
+        asyncio.run(importlib.import_module(link).run(args))
